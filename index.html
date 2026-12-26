@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Smart College Helpdesk Chatbot - Offline Rule-Based AI Assistant for College Inquiries" />
+  <title>Smart College Helpdesk Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <main class="chat-container" role="application" aria-label="Smart College Helpdesk Chatbot">
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <div class="bot-profile">
+          <div class="avatar-wrapper">
+            <div class="bot-avatar" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="avatarBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#2563EB" />
+                    <stop offset="100%" stop-color="#0EA5E9" />
+                  </linearGradient>
+                </defs>
+                <rect width="64" height="64" rx="32" fill="url(#avatarBg)" />
+                <!-- Graduation Cap -->
+                <path d="M32 13L11 22.5L32 32L53 22.5L32 13Z" fill="#FFFFFF" />
+                <path d="M47 25.5V35.5" stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="47" cy="37" r="2.2" fill="#FCD34D" />
+                <!-- Friendly Bot Head -->
+                <rect x="19" y="29" width="26" height="20" rx="8" fill="#E0F2FE" />
+                <!-- Eyes -->
+                <circle cx="27" cy="38.5" r="2.6" fill="#0F172A" />
+                <circle cx="37" cy="38.5" r="2.6" fill="#0F172A" />
+                <circle cx="27.8" cy="37.7" r="0.8" fill="#FFFFFF" />
+                <circle cx="37.8" cy="37.7" r="0.8" fill="#FFFFFF" />
+                <!-- Smile -->
+                <path d="M27.5 43.2C28.8 44.8 30.3 45.4 32 45.4C33.7 45.4 35.2 44.8 36.5 43.2" stroke="#0284C7" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="status-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="bot-info">
+            <h1 class="bot-name">College Assistant</h1>
+            <p class="bot-status" id="botStatus">
+              <span class="status-text">Online</span>
+              <span class="status-divider" aria-hidden="true">•</span>
+              <span class="status-sub">Smart Helpdesk</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="soundToggleBtn"
+            class="icon-btn"
+            aria-label="Toggle notification sounds"
+            title="Sound On/Off"
+            aria-pressed="true"
+          >
+            <svg class="icon icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="icon icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="clearChatBtn"
+            class="icon-btn"
+            aria-label="Clear chat conversation"
+            title="Clear Chat"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+              <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="darkModeBtn"
+            class="icon-btn"
+            aria-label="Toggle dark mode"
+            title="Toggle Dark Mode"
+            aria-pressed="false"
+          >
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat Messages Area -->
+      <section
+        class="chat-area"
+        id="chatMessages"
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+        aria-label="Conversation history"
+      >
+        <div class="date-separator" aria-hidden="true">
+          <span>Today</span>
+        </div>
+      </section>
+
+      <!-- Quick Reply Buttons -->
+      <nav class="quick-replies-bar" aria-label="Quick question topics">
+        <div class="quick-replies" id="quickReplies">
+          <button type="button" class="quick-btn" data-query="Admission">Admission</button>
+          <button type="button" class="quick-btn" data-query="Fees">Fees</button>
+          <button type="button" class="quick-btn" data-query="Courses">Courses</button>
+          <button type="button" class="quick-btn" data-query="Exam Date">Exam Date</button>
+          <button type="button" class="quick-btn" data-query="Placement">Placement</button>
+          <button type="button" class="quick-btn" data-query="Hostel">Hostel</button>
+          <button type="button" class="quick-btn" data-query="Contact">Contact</button>
+        </div>
+      </nav>
+
+      <!-- Message Input Footer -->
+      <footer class="chat-footer">
+        <form id="chatForm" class="input-bar" autocomplete="off">
+          <label for="userInput" class="sr-only">Type your message</label>
+          <input
+            type="text"
+            id="userInput"
+            class="message-input"
+            placeholder="Ask about Admission, Fees, Courses..."
+            maxlength="300"
+            enterkeyhint="send"
+          />
+          <button
+            type="submit"
+            id="sendBtn"
+            class="send-btn"
+            aria-label="Send message"
+            title="Send message"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+        <p class="footer-note">Smart College Helpdesk • Offline Rule-Based AI</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

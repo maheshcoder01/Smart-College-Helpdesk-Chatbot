@@ -61,7 +61,7 @@ Smart-College-Helpdesk-Chatbot/
 ### Option 1: Open Directly in Browser
 1. Clone or download this repository:
    ```bash
-   git clone https://github.com/<your-username>/Smart-College-Helpdesk-Chatbot.git
+   git clone https://github.com/maheshcoder01/Smart-College-Helpdesk-Chatbot.git
    ```
 2. Open `index.html` in any modern web browser.
 

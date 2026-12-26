@@ -54,7 +54,7 @@
       keywords: ["hello", "hi", "hey", "hii", "hiii", "namaste", "greetings", "hola", "start"],
       priority: 1,
       response: `
-        <div class="msg-title">👋 Hello! Welcome to College Assistant</div>
+        <div class="msg-title">👋 Hello! Welcome to Mahesh Assistant</div>
         <p>I'm happy to help you today! You can ask me about:</p>
         <ul>
           <li><strong>Admission</strong> process & eligibility</li>
@@ -421,7 +421,7 @@
     const row = document.createElement("div");
     row.id = "typingIndicator";
     row.className = "message-row bot";
-    row.setAttribute("aria-label", "College Assistant is typing");
+    row.setAttribute("aria-label", "Mahesh Assistant is typing");
     row.innerHTML = `
       <div class="mini-avatar">${MINI_BOT_AVATAR}</div>
       <div class="bubble typing-bubble">
@@ -471,9 +471,7 @@
   // Welcome Message
   function showWelcomeMessage() {
     const welcomeHTML = `
-      <div class="msg-title">👋 Welcome to Smart College Helpdesk!</div>
-      <p>Hi! I'm your virtual <strong>College Assistant</strong>. I work 100% offline to answer your questions instantly.</p>
-      <p>Ask me anything about <strong>Admission, Fees, Courses, Exam Dates, Results, Placement, Hostel, Library, Scholarships, Timings</strong>, or tap a quick button below!</p>
+      <p>Hello! I am <strong>Mahesh Assistant</strong> from <strong>Bharat Ratna Indira Gandhi College of Engineering, Solapur</strong>. How can I help you?</p>
     `;
     appendMessage(welcomeHTML, "bot", { playSound: false });
   }

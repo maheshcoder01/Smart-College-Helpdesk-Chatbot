@@ -1,6 +1,6 @@
 # Smart College Helpdesk Chatbot
 
-An interactive, mobile-responsive **Smart College Helpdesk Chatbot** built purely with **HTML, CSS, and JavaScript**. Designed as an interview portfolio project, it works **100% offline** with no API keys required—using a clean, weighted rule-based NLP matching engine to answer common student and parent inquiries instantly.
+An interactive, mobile-responsive **Smart College Helpdesk Chatbot** (**Mahesh Assistant**) built for **Bharat Ratna Indira Gandhi College of Engineering, Solapur** using only **HTML, CSS, and JavaScript**. Designed as an interview portfolio project, it works **100% offline** with no API keys required—using a clean, weighted rule-based NLP matching engine to answer common student and parent inquiries instantly.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
@@ -12,7 +12,7 @@ An interactive, mobile-responsive **Smart College Helpdesk Chatbot** built purel
 ## Features
 
 - **Modern Chat UI:** Clean, WhatsApp/ChatGPT-inspired interface with full mobile responsiveness (`100dvh`).
-- **Assistant Header:** Embedded vector bot avatar, **College Assistant** title, and animated green **Online** status indicator (switches to `typing...` while responding).
+- **Assistant Header:** Embedded vector bot avatar, **Mahesh Assistant** title, and animated green **Online** status indicator (switches to `typing...` while responding).
 - **Clear Message Styling:** Blue gradient user bubbles on the right (with timestamp & read ticks) and white/slate bot bubbles on the left.
 - **Typing Indicator:** Smooth bouncing `...` animation before every bot reply.
 - **Quick Reply Buttons:** One-tap buttons for `Admission`, `Fees`, `Courses`, `Exam Date`, `Placement`, `Hostel`, and `Contact`.
@@ -77,4 +77,4 @@ python -m http.server 5501 --bind 0.0.0.0
 
 ## Author
 
-Built for an **IBM Interview Portfolio** demonstration.
+Built by **Mahesh** (**Bharat Ratna Indira Gandhi College of Engineering, Solapur**) for an **IBM Interview Portfolio** demonstration.
